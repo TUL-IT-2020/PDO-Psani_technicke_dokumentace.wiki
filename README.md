@@ -50,8 +50,8 @@ GUI
 
 ## Dílčí kapitoly
 Práce je rozdělena do několika oddělených sekcí, tak aby umožnovala čtenáři projít jen ta témata, která ho aktuálně zajímají:
-- [Krátký průvodce IDE Vivado](./wiki/Krátký_průvodce_IDE_Vivado)
-- [Programování v asembly](./wiki/programování_v_asembly)
+- [Krátký průvodce IDE Vivado](./Krátký_průvodce_IDE_Vivado)
+- [Programování v asembly](./programování_v_asembly)
 - [Krátký průvodce IDE Vivado](https://github.com/elPytel/PDO-Psani_technicke_dokumentace/wiki/Krátký_průvodce_IDE_Vivado)
 
 ## Spuštění simulace
