@@ -1,5 +1,5 @@
 ## Nahrání jiného programu
-Pro změnu programu v simulaci *tb_run_program.vhd* je potřeba změnit soubro: *program.mem*  přesunout jej do správného adresáře.
+Pro změnu programu v simulaci *tb_run_program.vhd* je potřeba změnit soubor: *program.mem*  přesunout jej do správného adresáře.
 
 ### 1. hex dump
 Vzorové programy jsou připraveny v souborech *.txt* v adresáři: `RISC-V/programs/`. Pro překlad vlastního kódu lze například použít [online překladač](./Překlad_zdrojových_kódů_pro_RISC-V).
@@ -34,6 +34,6 @@ python3 vivado_datafile_generator.py -i sum.txt -o program.mem
 ```
 
 ### 3. Nahraní nového programu do simulace
-Test banch *tb_run_program.tb* spouští program uložený do souboru: *program.mem*. Pro spuštěné nového programu je potřeba výše vygenerovaný soubor přesunout do adresáře *./RISC-V.srcs/sources_1/new/* a restartovat simulaci.
+Simulace (test bench) `tb_run_program.vhd` spouští program uložený do souboru: `program.mem`. Pro spuštěné nového programu je potřeba vygenerovaný soubor ve formátu `.mem` přesunout do adresáře `./RISC-V.srcs/sources_1/new/` a restartovat simulaci.
 
 Nyní již můžete spustit simulaci s novým programem. 
