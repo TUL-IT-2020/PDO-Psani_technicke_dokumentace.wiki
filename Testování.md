@@ -1,17 +1,17 @@
-## Testování
+# Testování
 Pro otestování návrhu je připraveno několik fází:
 
-### 1. Testování blokového návrhu
+## 1. Testování blokového návrhu
 Pro otestování základních bloků návrhu jsou připravené test banch. Ty se nacházejí v adresáři: `RISC-V.srcs/sim_1/new`. Testy využívají kombinace příkazů `assert` a `report` pro vypisování hlášení v případě že nějaký z testovacích příkladů selhal. Po provedení všech testů se do konzole vypíše hláška *Done* do Tcl Console.
 
 - tb_ALU_control
 Tento test slouží pro ověření zda fungují jednotlivé funkce na ALU. Při selhání operace vypíše o který test šlo.
 - 
 
-### 2. Testovací programy v simulaci
+## 2. Testovací programy v simulaci
 TODO: 
 
-### 3. Spuštění demonstračního programu na desce
+## 3. Spuštění demonstračního programu na desce
 
 #### 0. Nahrání programu na SD kartu
 1. Zformátujte SD kartu na formát *fat32*.

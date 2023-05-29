@@ -39,3 +39,5 @@ riscv32-unknown-elf-gcc <nazev_programu.c>
 Podrobný postup je popsán na stránkách [repositáře](https://github.com/riscv-collab/riscv-gnu-toolchain).  
 Jak nastavit překlad překladače [zde](https://five-embeddev.com/toolchain/2019/06/26/gcc-targets/).
 Video tutoriál [zde](https://www.youtube.com/watch?v=sPvMXGFTC2U).
+- https://stackoverflow.com/questions/74231514/how-to-install-riscv32-unknown-elf-gcc-on-debian-based-linuxes
+- https://stackoverflow.com/questions/31390127/how-can-i-compile-c-code-to-get-a-bare-metal-skeleton-of-a-minimal-risc-v-assemb

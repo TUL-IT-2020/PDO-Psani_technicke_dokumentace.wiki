@@ -54,8 +54,8 @@ Obsahuje adresářů:
 Práce je rozdělena do několika oddělených sekcí, tak aby umožnovala čtenáři projít jen ta témata, která ho aktuálně zajímají:
 
 Krátký průvodce IDE Vivado:
-- [Základní pojmy](Základní_pojmy_IDE_Vivado.md)
-- [Spuštění simulace](./Spuštění simulace)
+- [Základní pojmy](./Základní_pojmy_IDE_Vivado)
+- [Spuštění simulace](./Spuštění_simulace)
 
 Otestování návrhu procesoru v simulaci
 - [Testování procesoru](./Testování)
@@ -63,14 +63,5 @@ Otestování návrhu procesoru v simulaci
 
 Vytváříme vlastní program:
 1. [Programování v assembly pro RISC-V](./Programování_v_asembly)
-2. [Otestování vlastního programu před spuštěním](Otestování_programu)
+2. [Otestování vlastního programu před spuštěním](./Otestování_programu)
 3. [Překlad zdrojových kódů pro RISC-V](./Překlad_zdrojových_kódů_pro_RISC-V)
-
-## Zdroje:
-- https://stackoverflow.com/questions/74231514/how-to-install-riscv32-unknown-elf-gcc-on-debian-based-linuxes
-- https://stackoverflow.com/questions/31390127/how-can-i-compile-c-code-to-get-a-bare-metal-skeleton-of-a-minimal-risc-v-assemb
-- https://web.eecs.utk.edu/~smarz1/courses/ece356/notes/assembly/
-
-
-
-

@@ -86,3 +86,7 @@ main:
 ```
 
 Direktiva `.text` říká, že následující příkazy jsou instrukce programu a budou uložena v sekci paměti **text**. Direktiva `.globl` nastavuje následující symbol jako globální, ten pak může být použit i v jiných souborech. V tomto případě je to symbol `main`.
+
+  
+## Zdroje:
+- https://web.eecs.utk.edu/~smarz1/courses/ece356/notes/assembly/
