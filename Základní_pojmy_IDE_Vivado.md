@@ -1,8 +1,8 @@
 # Základní pojmy z IDE Vivado
-
+![Xilinx](./assets/2560px-Xilinx.svg.png)
 ### Zkratky pro ovládání editoru
 (platí pro Sigasi)
-
+![Sigasi](./assets/Sigasi.png)
 - `ctrl + alt + r` - refaktorovat
 - `ctrl + shift + g` - všechny výskyty
 - `ctrl + shift + f` - formátovat

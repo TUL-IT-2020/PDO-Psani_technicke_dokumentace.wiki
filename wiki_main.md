@@ -55,9 +55,9 @@ Obsahuje adresářů:
 Práce je rozdělena do několika oddělených sekcí, tak aby umožnovala čtenáři projít jen ta témata, která ho aktuálně zajímají:
 
 Krátký průvodce IDE:
-- 
+- [IDE Vitis](./IDE_Vitis)
 - [Základní pojmy IDE Vivado](./Základní_pojmy_IDE_Vivado)
-- [Spuštění simulace ve IDE Vivado](./Spuštění_simulace)
+- [Spuštění simulace v IDE Vivado](./Spuštění_simulace)
 
 Otestování návrhu procesoru v simulaci
 - [Testování procesoru](./Testování)

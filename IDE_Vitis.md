@@ -1,4 +1,5 @@
 # IDE Vitis
+![Vitis](./assets/Xilinx-Vitis.jpg)
 Zkratky pro ovládání:
 - F3 - implementace kódu programu
 
