@@ -70,7 +70,7 @@ Instrukce pro [IDE Vivado](./Základní_pojmy_IDE_Vivado):
 - Zmáčkněte tlačítko: **Upgrade Selected**
 
 3. Vygenerujte bitstream
-Ve sloupci **Flow Navigátor** přejděte do sekce a zvolte: **PROGRAM AND DEBUG** -> **Generate Bitstream**
+- Ve sloupci **Flow Navigátor** přejděte do sekce a zvolte: **PROGRAM AND DEBUG** -> **Generate Bitstream**
 
 Design runs - zobrazuje průběh generování bitstreamu.
 
@@ -85,7 +85,7 @@ Vámi vybraný projekt je zelený.
 Pro sestavení projektu použijte ikonu kladívka (ctrl+b). 
 
 ### 4. Připojení desky
-1. Ve správci zařízení zjistěte jaké zařízení sériové linky vede na vývojovou desku. V mém případě šlo o port `COM4`.
+1. Ve správci zařízení zjistěte jaké zařízení sériové linky vede na vývojovou desku [ZedBoard](./ZedBoard). V mém případě šlo o port `COM4`.
 2. Spusťte aplikaci pro komunikaci po sériové lince, například `Putty`.
 	 - Nastavte port: `COM4`
 	 - Rychlost komunikace: `115200`
