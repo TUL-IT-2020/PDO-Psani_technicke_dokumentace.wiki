@@ -50,8 +50,8 @@ GUI
 
 ## Dílčí kapitoly
 Práce je rozdělena do několika oddělených sekcí, tak aby umožnovala čtenáři projít jen ta témata, která ho aktuálně zajímají:
-- [Krátký průvodce IDE Vivado](./Krátký_průvodce_IDE_Vivado.md)
-- [Programování procesorů RISC-V v assembly](./programování_v_asembly.md)
+- [[Krátký_průvodce_IDE_Vivado|Krátký průvodce IDE Vivado]]
+- [[Programování_v_asembly|Programování v asembly]]
 
 ## Spuštění simulace
 Okno simulace
