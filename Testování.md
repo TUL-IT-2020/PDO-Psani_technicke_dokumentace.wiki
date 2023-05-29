@@ -70,7 +70,7 @@ Instrukce pro [IDE Vivado](./Základní_pojmy_IDE_Vivado):
 - Zmáčkněte tlačítko: **Upgrade Selected**
 
 3. Vygenerujte bitstream
-- Ve sloupci **Flow Navigátor** přejděte do sekce a zvolte: **PROGRAM AND DEBUG** -> **Generate Bitstream**
+- Ve sloupci **Flow Navigator** přejděte do sekce a zvolte: **PROGRAM AND DEBUG** -> **Generate Bitstream**
 
 Design runs - zobrazuje průběh generování bitstreamu.
 

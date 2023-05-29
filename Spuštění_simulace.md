@@ -12,7 +12,8 @@ Ve sloupci **Name** jsou názvy jednotlivých signálů.
 Sloupec **Value** obsahuje hodnotu signálů v daném čase simulace.
 
 ### Ikony pro práci s měřítkem
-![Ikony](./assets/Ikony_okna_signálů.PNG)
+
+![Ikony](./assets/ikony_okna_signalu.PNG)
 
 - Zoom in - přiblížení signálu,
 - Zoom out - oddálení signálu,
