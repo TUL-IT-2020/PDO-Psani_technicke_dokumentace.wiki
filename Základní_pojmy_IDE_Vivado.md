@@ -1,19 +1,20 @@
-# Krátký průvodce IDE Vivado
+# Základní pojmy z IDE Vivado
 
 ### Ikony ovládání okna
 ![ikony okna](./assets/window_buttons.PNG)
-- Help
-- Minimize
-- Maximize - zvětší okno na úrovni editoru
-- Float - odpojí okno z editoru a umožní jeho volné umístění
-- Close - okno na dobro zavře
+Funkce ikon:
+- **Help** - otevře okno nápovědy,
+- **Minimize** - minimalizuje dané okno a připne jej na levou svislou lištu,
+- **Maximize** - zvětší okno na úrovni editoru,
+- **Float** - odpojí okno z editoru a umožní jeho volné umístění,
+- **Close** - okno nadobro zavře.
 
 ### Sources
 Okno sources zobrazuje přehled projektu jako strukturu adresářů. Základní dělení je na:
-- Design Sources, zde jsou umístěny všechny ".vhd" soubory s definicí nárhu.
-- Constrains
-- Simulation Sources, zde jsou soubory *test banch* pro simulaci
-- Utility Sources
+- **Design Sources**, zde jsou umístěny všechny ".vhd" soubory s definicí návrhu.
+- **Constrains**
+- **Simulation Sources**, zde jsou soubory *test banch* pro simulaci.
+- **Utility Sources**
 
 ![Sources](./assets/Sources.PNG)
 
@@ -24,9 +25,9 @@ V okně vlastností souborů je možné měnit parametry souboru. Typ slouží k
 
 ### Flow Navigator
 Umožnuje ovládat nástroje jednotlivých fází vývoje. 
-- Elaborated Design
+- **Elaborated Design**
 Generuje návrh z ".vhd" souborů popisujících HW. Před generováním designu je potřeba nejprve zvolit *Top design*, v okně **Source** klikněte pravým na soubor zdrojového kódu návrhu a zvolte **Set as Top**. 
-- Simulation
+- **Simulation**
 Spouští simulaci souborů *test banch*, ten je zapotřebí vybrat jako *Top design*, v okně **Source** klikněte pravým na soubor zdrojového kódu simulace a zvolte **Set as Top**.
 
 ![Flow_Navigator](./assets/Flow_Navigator.PNG)
