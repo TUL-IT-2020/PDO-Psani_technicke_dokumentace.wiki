@@ -5,7 +5,11 @@ Pro změnu programu v simulaci *tb_run_program.vhd* je potřeba změnit soubor: 
 Vzorové programy jsou připraveny v souborech *.txt* v adresáři: `RISC-V/programs/`. Pro překlad vlastního kódu lze například použít [online překladač](./Překlad_zdrojových_kódů_pro_RISC-V).
 
 ### 2. Aktualizace .mem souboru
-Python script `RISC-V/programs/vivado_datafile_generator.py` slouží pro přepis hex-dump souboru do formátu .coe:
+Python script `RISC-V/programs/vivado_datafile_generator.py` slouží pro přepis hex-dump souboru do různých formátu:
+- **CEO** - slouží pro konfigurátor IP jader (ten se v poslední návrhu procesoru již nevyužívá, nahradil jej popis paměti přímo v XPM),
+- **MEM** - je formát pro blokové paměti. Programy z tohoto formátu načítá simulace.
+- **RAW** - slouží k ukládání na SD kartu pro desku ZedBoard.
+
 ```Bash
 python.exe .\vivado_datafile_generator.py --help
 usage: vivado_datafile_generator.py [-h] -i INPUT [-o OUTPUT] 
@@ -28,9 +32,15 @@ options:
   -f FORMAT, --format FORMAT
                         file format
 ```
+
 Pro vygenerování nového souboru *.mem* s obsahem paměti ze souboru *sum.txt* zadejte příkaz:
 ```Bash
 python3 vivado_datafile_generator.py -i sum.txt -o program.mem
+```
+
+Pro vygenerování nového souboru *.raw* s obsahem paměti ze souboru *led_test.txt* zadejte příkaz:
+```Bash
+python3 vivado_datafile_generator.py -i led_test.txt -o program.raw
 ```
 
 ### 3. Nahraní nového programu do simulace

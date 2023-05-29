@@ -48,14 +48,16 @@ Obsahuje adresářů:
 | ------- | ---------------------------------- |
 | IDE     | Integrated Development Environment |
 | HW      | Hardware                           |
-| GUI     | Graphical User Interface           | 
+| GUI     | Graphical User Interface           |
+|FPGA     | Field Programmable Gate Array      |
 
 ## Dílčí kapitoly
 Práce je rozdělena do několika oddělených sekcí, tak aby umožnovala čtenáři projít jen ta témata, která ho aktuálně zajímají:
 
-Krátký průvodce IDE Vivado:
-- [Základní pojmy](./Základní_pojmy_IDE_Vivado)
-- [Spuštění simulace](./Spuštění_simulace)
+Krátký průvodce IDE:
+- 
+- [Základní pojmy IDE Vivado](./Základní_pojmy_IDE_Vivado)
+- [Spuštění simulace ve IDE Vivado](./Spuštění_simulace)
 
 Otestování návrhu procesoru v simulaci
 - [Testování procesoru](./Testování)

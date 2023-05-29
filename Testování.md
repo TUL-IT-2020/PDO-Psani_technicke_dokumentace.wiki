@@ -19,6 +19,12 @@ Simulace `tb_memory_control.vhd` ověřuje čtení a zápis do paměti. Kontrolu
 ## 2. Testovací programy v simulaci
 Pro základní otestování funkčnosti návrhu bylo vytvořeno několik různých programů. Testy se spouštějí pomocí stejného souboru simulace, pro nahrání jiného programu je potřeba postupovat podle návodu [jak nahrát programu do simulace](./Nahrání_jiného_programu_do_simulace).
 
+Soubory s přeloženými programy:
+- `sum.txt`
+- `sum_func.txt`
+- `mem_test.txt`
+- `fibonaci_rekurze.txt`
+
 ### Test aritmetiky
 Pro základní test aritmetiky byl zvolen program výpočtu sumy. Vzniklo několik jeho variant. První varianta testuje pouze základní aritmetické operace a cyklus for. Druhá varianta testuje i volání funkce.
 
@@ -36,68 +42,64 @@ Algoritmus [Fibonacciho posloupnosti](https://cs.wikipedia.org/wiki/Fibonacciho_
 
 ![Vzorec](https://wikimedia.org/api/rest_v1/media/math/render/svg/675bed5fe321790188f33216cfe2f97c39a04633)
 
-![[./assets/Program_fib(10).PNG]]
+![Program_fib(10)](./assets/Program_fib(10).PNG)
 
-Ze simulace je patrné, že po uplynutí času $134\; us$ se procesor dopočítá k hodnotě $fib(10) = 55$, což je očekávaný výsledek.
+Ze simulace je patrné, že po uplynutí času $134 us$ se procesor dopočítá k hodnotě $fib(10) = 55$, což je očekávaný výsledek.
 
 
 ## 3. Spuštění demonstračního programu na desce
 
-#### 0. Nahrání programu na SD kartu
+#### 1. Nahrání programu na SD kartu
 1. Zformátujte SD kartu na formát *fat32*.
 	- Můžete použít nástroj: [SD Card Formatter](https://www.sdcard.org/downloads/formatter/sd-memory-card-formatter-for-windows-download/).
 2. Připravte si program.
-	- Lze použít buď některý z programů v adresáři: *progams*.
-	- Nebo můžete napsat vlastní program (dále v sekci Otestování vlastního programu před spuštěním).
+	- Lze použít buď některý z programů v adresáři: *programs*.
+	- Nebo si můžete [napsat vlastní program](./Programování_v_asembly).
 3. Přeložte program.
 	1. K překladu lze využít například překladač [online](./Překlad_zdrojových_kódů_pro_RISC-V).
 	2. Hexdump uložte do souboru s příponou *.txt*.
-1. Vytvořte program ve formátu *.raw*.
-	- Použijte program *vivado_datafile_generator.py* pro vygenerování *.raw* souboru.
-1. Nahrajte *.raw* soubor na předem připravenou SD kartu.
+4. Vytvořte program ve formátu *.raw*.
+	- Použijte program *vivado_datafile_generator.py* pro vygenerování *.raw* souboru (postup je obdobný jako při [generování souborů pro simulaci](./Nahrání_jiného_programu_do_simulace), ale cílený formát je *.raw*).
+5. Nahrajte *.raw* soubor na předem připravenou SD kartu.
 
-#### 1. Xilinx Vivado:
-1. Otevřít: Wraper projekt
-2. Otevřít blokový design
-Show ip status
-upgrade selected
+### 2. Xilinx Vivado:
+1. Otevřete projekt: *RISCVonZED_Vivado*
+2. Vyberte: **otevřít blokový design**
+- Klekněte na hlášení: **Report IP status** / **Show ip status**
+- Zmáčkněte tlačítko: **Upgrade Selected**
 
 3. Vygenerujte bitstream
-PROGRAM AND DEBUG -> Generate Bitsream
-Design runs (průběh)
+Ve sloupci **Flow Navigátor** přejděte do sekce a zvolte: **PROGRAM AND DEBUG** -> **Generate Bitstream**
 
-4. Exportovat bitstream:
-File -> export -> hardware
-Include bitstream
+Design runs - zobrazuje průběh generování bitstreamu.
 
-#### 2. Xilinx Vitis:
-Vyberte cestu k adresáři: **RISCvonZED**
+4. Exportování bitstream
+- Na horní liště zvolte: **File** -> **Export** -> **Export Hardware**
+- Vyberte možnost: **Include bitstream**
+
+### 3. Xilinx Vitis:
+Vyberte cestu k adresáři: **RISCVonZED_Vitis**
 Zelený je projekt
 Zbuildovat: strl+b (nebo kladívkem)
 
-#### 3. Připojení desky
-1. Ve správci zařízení zjistěte jaké zařízení sériové linky vede vývojovou desku. V mém případě šlo o port `COM4`.
+### 4. Připojení desky
+1. Ve správci zařízení zjistěte jaké zařízení sériové linky vede na vývojovou desku. V mém případě šlo o port `COM4`.
 2. Spusťte aplikaci pro komunikaci po seriové lince, například `Putty`.
 	 - Nastavte port: `COM4`
 	 - Rychlost komunikace: `115200`
 	 - Případně nastavte logování komunikace.
-3. 
+3. Nyní můžete spustit program.
+
+
 
 **debug** -> **debug**
-F5 - step in
-F6 - step over
-F8 - run until
 
-disconect
 
-tlačítka:
-prog - naprogramuj FPG z SD 
-rst - reset ARMU
+#### Deska
+Tlačítka na desce:
+- prog - naprogramuje FPG z SD karty
+- rst - reset procesoru ARM
 
-Když zmáčknu oboje, tak se to úspěšně restartuje
+Při zmáčknutí obou dvou, dojde k zaručenému restartování zařízení.
 
-F3 - místo implementace kódu
 
-cltr + alt + r - refaktor
-ctrl + shift + g - všechny výskyty
-ctrl + shift + f - formatovat

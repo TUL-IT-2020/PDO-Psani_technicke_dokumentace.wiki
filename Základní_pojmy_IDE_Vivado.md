@@ -1,7 +1,16 @@
 # Základní pojmy z IDE Vivado
 
+### Zkratky pro ovládání editoru
+(platí pro Sigasi)
+
+- `ctrl + alt + r` - refaktorovat
+- `ctrl + shift + g` - všechny výskyty
+- `ctrl + shift + f` - formátovat
+
 ## Ikony ovládání okna
+
 ![ikony okna](./assets/window_buttons.PNG)
+
 Funkce ikon:
 - **Help** - otevře okno nápovědy,
 - **Minimize** - minimalizuje dané okno a připne jej na levou svislou lištu,
@@ -28,7 +37,9 @@ Umožnuje ovládat nástroje jednotlivých fází vývoje.
 - **Elaborated Design**
 Generuje návrh z ".vhd" souborů popisujících HW. Před generováním designu je potřeba nejprve zvolit *Top design*, v okně **Source** klikněte pravým na soubor zdrojového kódu návrhu a zvolte **Set as Top**. 
 - **Simulation**
-Spouští simulaci souborů *test banch*, ten je zapotřebí vybrat jako *Top design*, v okně **Source** klikněte pravým na soubor zdrojového kódu simulace a zvolte **Set as Top**.
+Spouští simulaci souborů testové sestavy (*test banch*), ty je zapotřebí vybrat jako *Top design*. V okně **Source** klikněte pravým na soubor zdrojového kódu simulace a zvolte **Set as Top**.
+- **Generate Bitstream**
+Vytváří syntetizovaný návrh ve formě *bitstreamu* z ".vhd" souborů, který je potřeba pro nahrání návrhu do FPGA.
 
 ![Flow_Navigator](./assets/Flow_Navigator.PNG)
 
