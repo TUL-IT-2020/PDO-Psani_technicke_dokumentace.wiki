@@ -44,15 +44,21 @@ Obsahuje adresářů:
 
 
 ## Seznam zkratek
-IDE
-HW
-GUI
+
+| zkratka | význam                             |
+| ------- | ---------------------------------- |
+| IDE     | Integrated Development Environment |
+| HW      | Hardware                           |
+| GUI     | Graphical User Interface           | 
 
 ## Dílčí kapitoly
 Práce je rozdělena do několika oddělených sekcí, tak aby umožnovala čtenáři projít jen ta témata, která ho aktuálně zajímají:
 - [Krátký průvodce IDE Vivado](./Krátký_průvodce_IDE_Vivado)
-- [Programování v asembly](./programování_v_asembly)
-- [Krátký průvodce IDE Vivado](https://github.com/elPytel/PDO-Psani_technicke_dokumentace/wiki/Krátký_průvodce_IDE_Vivado)
+
+Vytváříme vlastní program:
+- [Programování v assembly pro RISC-V](./Programování_v_asembly)
+- [Otestování vlastního programu před spuštěním](Otestování_programu)
+- [[Překlad_zdrojových_kódů_pro_RISC-V]]
 
 ## Spuštění simulace
 Okno simulace
@@ -150,7 +156,7 @@ ctrl + shift + f - formatovat
 Pro změnu programu v simulaci *tb_run_program.vhd* je potřeba změnit soubro: *program.mem*  přesunout jej do správného adresáře.
 
 ### 1. hex dump
-Vzorové programy jsou připraveny v souborech *.txt* v adresáři: `RISC-V/programs/`. Pro překlad vlastního kódu lze například použít [[6. semestr/PDO-Psani_technicke_dokumentace/README#Překlad online|online překladač]].
+Vzorové programy jsou připraveny v souborech *.txt* v adresáři: `RISC-V/programs/`. Pro překlad vlastního kódu lze například použít online překladač.
 
 ### 2. Aktualizace .mem souboru
 Python script `RISC-V/programs/vivado_datafile_generator.py` slouží pro přepis hex-dump souboru do formátu .coe:
@@ -183,111 +189,7 @@ Test banch *tb_run_program.tb* spouští program uložený do souboru: *program.
 
 Nyní již můžete spustit simulaci s novým programem. 
 
-## Otestování vlastního programu před spuštěním 
-Před nahráním vlastního programu je vhodné otestovat jeho funkčnost, k tomu lze využít některého ze simulátorů RISC-V:
-- [riscfive: seznam simulátorů](https://www.riscfive.com/risc-v-simulators/)
-- [Online: venus.kvakil](https://venus.kvakil.me)
-- [Online: ascslab](https://ascslab.org/research/briscv/simulator/simulator.html)
-- [VS Code rozšíření: venus](https://marketplace.visualstudio.com/items?itemName=hm.riscv-venus)
 
-## Překlad zdrojových kódů
-
-### Sestavení překladače
-Podrobný postup je popsán na stránkách [repositáře](https://github.com/riscv-collab/riscv-gnu-toolchain). Zkrácený postup pro operační systémy Linux:
-
-1. Naklonování repositáře s nástroji:
-```bash
-git clone https://github.com/riscv/riscv-gnu-toolchain
-```
-
-2. Instalace potřebných balíčků:
-```bash
-sudo apt-get install autoconf automake autotools-dev curl python3 libmpc-dev libmpfr-dev libgmp-dev gawk build-essential bison flex texinfo gperf libtool patchutils bc zlib1g-dev libexpat-dev ninja-build
-```
-
-3. Konfigurace před sestavením:
-```bash
-cd riscv-gnu-toolchain/
-./configure --prefix=/opt/riscv --with-arch=rv32i --with-abi=ilp32
-```
-- `/opt/riscv` je cesta k adresáři kam se nástroj pro překlad sestaví
-- `rv32i` je naše architektura
-- `ilp32` je konfigurace pro architekturu bez jednotky s plavoucí řádovou čárkou
-
-4. Sestavení nástroje:
-```bash
-make linux
-```
-
-5. Přidání nástroje do cesty spustitelných nástrojů:
-```bash
-export PATH="/opt/riscv/bin:$PATH"
-```
-
-6. Nyní je překladač připraven k použít a mělo by být možné jej spustit příkazem:
-```bash
-riscv32-unknown-elf-gcc <nazev_programu.c>
-```
-
-### C -> asm
-
-#### Překlad online
-Pro jednodušší programy je vhodné použít překlad online, pro který není potřeba na vlastní počítač nic instalovat. 
-
-Překlad z C na asm RISC-V [compiler explorer](https://godbolt.org). Umožnuje překlad překlad z mnohých jazyků do asm pro různé platformy. Nás zajímá jazyk **C** na **RISC-V rv32gc clang (trunk)**. Instrukční sada rv32i je podmnožinou rv32gc a je tedy nutné mít na mysli, že ne všechny instrukce (například: násobení, FP operace) půjde po překladu spustit. 
-V nastavení výstupu je vhodné zaškrtnout položky *Demangle identifiers* a odfiltrovat vše kromě *Comments*. 
-
-#### Překlad na vašem stroji
-Lze použít různých překladačů, například: Clang/LLVM nebo GCC.
-- 64 bitová architektura
-
-Kompilace zdrojových pro 64bitvůou architekturu mohou zajistit již sestavené nástroje od [sifive](https://github.com/sifive/freedom-tools/releases).
-
-- 32 bitů
-
-Naše architektura je však 32bitová a proto si musíme sestavit vlastní překladač. Překlad gcc pro křížový překlad [[6. semestr/PDO-Psani_technicke_dokumentace/README#Sestavení překladače|zde]]. Tutoriál [zde](https://www.youtube.com/watch?v=sPvMXGFTC2U).
-https://five-embeddev.com/toolchain/2019/06/26/gcc-targets/
-
-Kompilace zdrojového kódu programu:
-- Překlad v jednom kroku:
-```bash
-riscv32-unknown-elf-gcc fibonaci_rekurze.c -o fib.bin
-```
-- Překlad a slinkování postupně:
-```bash
-riscv32-unknown-elf-gcc -c -o fib.o fibonaci_rekurze.c
-riscv32-unknown-elf-gcc -g -o fib.bin fib.o
-```
-
-#### Disassembly
-Překlad programu do binárního souboru:
-```bash
-riscv32-unknown-elf-gcc -c -o code.o sum.c
-```
-- *sum.c* vzorový program k překladu.
-- `-o` nastavuje název výstupního souboru na *code.o*.
-- `-c` kód pouze přeloží
-
-Přepis binárního kódu do assembly:
-```bash
-riscv32-unknown-elf-objdump -d code.o
-```
-
-
-### asm -> hexa
-#### Překlad online
-Překladač z asm na hexa RISC-V překladač: [riscvasm.lucasteske](https://riscvasm.lucasteske.dev/#).
-Na ovládání velmi jednoduchý překladač. Po vložení asm kódu stačí zmáčknout "BUILD" a kód se přeloží do hexa souboru. Poskytuje i disasembly výstup pro zpětný přepis, který obsahuje již i čísla adres v paměti vizualizující jednotlivé skoky na návěští.
-
-
-#### Překlad na vašem stroji
-TODO
-
-### HexDump
-Pro otevření *.bin* souborů lze použít programů typu hexdump.
-
-- Windows [free hex editor](https://www.hhdsoftware.com/free-hex-editor)
-- Linux [hexdump](https://manpages.ubuntu.com/manpages/bionic/en/man1/hexdump.1.html)
 
 
 ## Zdroje:
