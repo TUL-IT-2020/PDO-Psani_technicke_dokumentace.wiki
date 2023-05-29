@@ -54,6 +54,9 @@ Obsahuje adresářů:
 ## Dílčí kapitoly
 Práce je rozdělena do několika oddělených sekcí, tak aby umožnovala čtenáři projít jen ta témata, která ho aktuálně zajímají:
 
+Vývojová deska:
+- [ZedBoard](./ZedBoard)
+
 Krátký průvodce IDE:
 - [IDE Vitis](./IDE_Vitis)
 - [Základní pojmy IDE Vivado](./Základní_pojmy_IDE_Vivado)

@@ -46,7 +46,6 @@ Algoritmus [Fibonacciho posloupnosti](https://cs.wikipedia.org/wiki/Fibonacciho_
 
 Ze simulace je patrné, že po uplynutí času $134 us$ se procesor dopočítá k hodnotě $fib(10) = 55$, což je očekávaný výsledek.
 
-
 ## 3. Spuštění demonstračního programu na desce
 
 #### 1. Nahrání programu na SD kartu
@@ -61,8 +60,10 @@ Ze simulace je patrné, že po uplynutí času $134 us$ se procesor dopočítá 
 4. Vytvořte program ve formátu *.raw*.
 	- Použijte program *vivado_datafile_generator.py* pro vygenerování *.raw* souboru (postup je obdobný jako při [generování souborů pro simulaci](./Nahrání_jiného_programu_do_simulace), ale cílený formát je *.raw*).
 5. Nahrajte *.raw* soubor na předem připravenou SD kartu.
+6. Zasuňte SD kartu do vývojové desky.
 
 ### 2. Xilinx Vivado:
+Instrukce pro [IDE Vivado](./Základní_pojmy_IDE_Vivado):
 1. Otevřete projekt: *RISCVonZED_Vivado*
 2. Vyberte: **otevřít blokový design**
 - Klekněte na hlášení: **Report IP status** / **Show ip status**
@@ -78,28 +79,20 @@ Design runs - zobrazuje průběh generování bitstreamu.
 - Vyberte možnost: **Include bitstream**
 
 ### 3. Xilinx Vitis:
-Vyberte cestu k adresáři: **RISCVonZED_Vitis**
-Zelený je projekt
-Zbuildovat: strl+b (nebo kladívkem)
+Vyberte cestu k adresáři: *RISCVonZED_Vitis*
+
+Vámi vybraný projekt je zelený. 
+Pro sestavení projektu použijte ikonu kladívka (ctrl+b). 
 
 ### 4. Připojení desky
 1. Ve správci zařízení zjistěte jaké zařízení sériové linky vede na vývojovou desku. V mém případě šlo o port `COM4`.
-2. Spusťte aplikaci pro komunikaci po seriové lince, například `Putty`.
+2. Spusťte aplikaci pro komunikaci po sériové lince, například `Putty`.
 	 - Nastavte port: `COM4`
 	 - Rychlost komunikace: `115200`
 	 - Případně nastavte logování komunikace.
 3. Nyní můžete spustit program.
 
+### 5. Nahrání inicializačního programu
+Program pro procesor ARM zajištuje nahrání programu z SD karty do paměti procesoru RISC-V. Také se stará o výpis aktuálního stavu procesoru RISC-V po sérové lince a povoluje mu hodinové impulzy. 
 
-
-**debug** -> **debug**
-
-
-#### Deska
-Tlačítka na desce:
-- prog - naprogramuje FPG z SD karty
-- rst - reset procesoru ARM
-
-Při zmáčknutí obou dvou, dojde k zaručenému restartování zařízení.
-
-
+V [IDE Vitis](./IDE_Vitis) pro nahrání a spuštění programu klikněte na volbu: **debug** -> **debug**.

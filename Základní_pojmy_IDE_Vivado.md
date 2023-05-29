@@ -1,7 +1,9 @@
 # Základní pojmy z IDE Vivado
 ![Xilinx](./assets/2560px-Xilinx.svg.png)
+
 ### Zkratky pro ovládání editoru
 (platí pro Sigasi)
+
 ![Sigasi](./assets/Sigasi.png)
 - `ctrl + alt + r` - refaktorovat
 - `ctrl + shift + g` - všechny výskyty
@@ -47,3 +49,13 @@ Vytváří syntetizovaný návrh ve formě *bitstreamu* z ".vhd" souborů, kter�
 Okno konzole "tickle" najdete v dolní části IDE. Základní vlastnost IDE je překlad operací GUI na příkazy konzole tcl skriptu, pokročilejší uživatel se může částečně oprostit od grafického ovládání ve prospěch přesných příkazů konzole.
 
 ![tickle](./assets/Tcl_Console.PNG)
+
+Mezi příkazy konzole patří například:
+- run - příkaz od simuluje daný časový úsek.  
+```tcl
+run 20ns
+```
+- reset - resetuje projekt.
+```tcl
+reset_project
+```
